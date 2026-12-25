@@ -1,2 +1,36 @@
 # SmartEnergy
+
 AI-Based Energy Consumption Forecasting and Analysis System
+
+## Proje amacı
+Enerji tüketimi verilerini analiz etmek, tüketimi tahmin etmek ve tüketim örüntülerini makine öğrenmesi yöntemleriyle incelemek.
+
+## Görev dağılımı
+| Üye | Sorumluluk |
+|---|---|
+| 1 | Veri analizi, temizleme, ön işleme ve görselleştirme |
+| 2 | Lineer ve non-lineer regresyon |
+| 3 | Sınıflandırma ve kümeleme |
+
+Ayrıntılı görevler ekip tarafından paylaşılan çalışma planına göre yürütülür.
+
+## Kurulum
+```bash
+git clone https://github.com/Eng-Khairalah/SmartEnergy.git
+cd SmartEnergy
+python -m venv .venv
+python -m pip install -r requirements.txt
+```
+Bağımlılıkları kurmadan önce sanal ortamı etkinleştirin (Windows: `.venv\Scripts\activate`, Linux/macOS: `source .venv/bin/activate`).
+
+## Ekip çalışması
+Her üye kendi branch'ini oluşturur. Bireysel testler, kod incelemesi ve entegrasyon testleri tamamlandıktan sonra Pull Request üzerinden main ile birleştirme yapılır. [Katkı rehberi](CONTRIBUTING.md).
+
+## Dizinler
+- `data/`: veri kaynakları
+- `src/`: kaynak kod
+- `tests/`: testler
+- `docs/`: proje belgeleri
+
+## Durum
+Başlangıç yapısı hazır; uygulama geliştirme ve testler henüz başlamadı.
