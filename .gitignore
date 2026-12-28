@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# SmartEnergy local inputs, derived data and scratch files
+/data/raw/
+/data/processed/
+/data/interim/
+*.parquet
+*.csv
+*.tmp
+/tmp/
+.env.*

@@ -1,0 +1,13 @@
+# Üye 1 | Ön işleme günlüğü
+
+Dal `feature/data-preprocessing`. Başlangıç `105dac9`. Birleştirme ve model eğitimi kapsam dışı.
+Her satır önceki doğrulanmış sürümü gösterir. Son sürüm için `git log -1 --oneline -- docs/preprocessing-progress.md` ve uzak dalı karşılaştırın.
+
+## Plan ve durum
+
+M0 ortam → M1 envanter → M2 kalite → M3 temizlik → M4 birleştirme → M5 keşif → M6 özellikler → M7 doğrulama → M8 teslim.
+Son satırdaki adımdan itibaren planın geri kalanı bekliyor.
+
+| Aşama | Önceki sürüm | Çıktı ve kontrol | Sıradaki işlem |
+|---|---|---|---|
+| M0 tamam | 105dac9 | Python 3.13.5 .venv, dört CSV, git check-ignore, pip check ve içe aktarma doğrulandı. PyArrow sıkıştırılmış Parquet, tzdata Windows saat dilimleri için. | M1 dosya envanterini hesapla |
