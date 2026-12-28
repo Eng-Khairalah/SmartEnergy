@@ -15,3 +15,4 @@ Son satırdaki adımdan itibaren planın geri kalanı bekliyor.
 | M2 tamam | bb57790 | 02-kalite.md ve sayı dönüşümü kontrol edildi. İki bina boş, 932966 IQR adayı, yağışta negatif kodlar var. | M3 ham veriyi temizle ve referansla eşleştir |
 | M3 tamam | 877671f | 03-temizlik.md, üç yerel Parquet. Boyut ve tekrar testi geçti. 1159758 sıfır korundu, referansta boş. | M4 bina ve yerel site saatini doğrulayarak birleştir |
 | M4 tamam | a5c9739 | 04-birlestirme.md ve integrated.parquet şema ve 27684432 satır doğrulandı. 94521 hava eşleşmesi yok, 6312 saat riskli. | M5 Türkçe keşif grafikleri üret |
+| M5 tamam | a825406 | 05-kesif.md ve 5 PNG denetlendi. Gün adı uyarısı düzeltildi. Swan 12 ay, Crow 1 ay tamamen boş. | M6 saatlik hedef, zaman ayrımı ve bina profilleri oluştur |
