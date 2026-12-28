@@ -12,3 +12,4 @@ Son satırdaki adımdan itibaren planın geri kalanı bekliyor.
 |---|---|---|---|
 | M0 tamam | 105dac9 | Python 3.13.5 .venv, dört CSV, git check-ignore, pip check ve içe aktarma doğrulandı. PyArrow sıkıştırılmış Parquet, tzdata Windows saat dilimleri için. | M1 dosya envanterini hesapla |
 | M1 tamam | 294de5b | 01-envanter.md doğrulandı. Dört tablo, aynı 1578 bina ve 17544 saat. Hava kapsamı eksik. | M2 boşluk, uç değer ve anahtar taraması |
+| M2 tamam | bb57790 | 02-kalite.md ve sayı dönüşümü kontrol edildi. İki bina boş, 932966 IQR adayı, yağışta negatif kodlar var. | M3 ham veriyi temizle ve referansla eşleştir |
