@@ -33,4 +33,6 @@ Her üye kendi branch'ini oluşturur. Bireysel testler, kod incelemesi ve entegr
 - `docs/`: proje belgeleri
 
 ## Durum
-Başlangıç yapısı hazır; uygulama geliştirme ve testler henüz başlamadı.
+Üye 1 veri hazırlama modülü için [kurulum, çalıştırma ve veri sözleşmesi](docs/preprocessing.md),
+[keşif raporu](reports/preprocessing/05-kesif.md) ve [aşama günlüğü](docs/preprocessing-progress.md) yayımlandı.
+Model geliştirme ve ekip entegrasyonu ayrı çalışmalardır.
