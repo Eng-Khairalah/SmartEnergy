@@ -17,3 +17,4 @@ Son satırdaki adımdan itibaren planın geri kalanı bekliyor.
 | M4 tamam | a5c9739 | 04-birlestirme.md ve integrated.parquet şema ve 27684432 satır doğrulandı. 94521 hava eşleşmesi yok, 6312 saat riskli. | M5 Türkçe keşif grafikleri üret |
 | M5 tamam | a825406 | 05-kesif.md ve 5 PNG denetlendi. Gün adı uyarısı düzeltildi. Swan 12 ay, Crow 1 ay tamamen boş. | M6 saatlik hedef, zaman ayrımı ve bina profilleri oluştur |
 | M6 tamam | 6f33b23 | 06-ozellikler.md, forecast ve buildings Parquet. 26342275 çift, testte 33 yeni bina. Dönüşüm örneği ve saat optimizasyonu sonrası 555518 satır eşitliği geçti. | M7 sentetik testleri ve gerçek çıktı denetimini çalıştır |
+| M7 tamam | c9731c2 | 19 sentetik test geçti. 07-dogrulama.md, 27684432 satır ve 26342275 hedef doğrulandı. Altı çıktı birebir tekrarlandı. Süre 403,4 sn, tepe 1,82 GiB. | M8 ekip örneğini çalıştır ve belgeleri teslim et |
