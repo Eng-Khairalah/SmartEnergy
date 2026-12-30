@@ -35,4 +35,6 @@ Her üye kendi branch'ini oluşturur. Bireysel testler, kod incelemesi ve entegr
 ## Durum
 Üye 1 veri hazırlama modülü için [kurulum, çalıştırma ve veri sözleşmesi](docs/preprocessing.md),
 [keşif raporu](reports/preprocessing/05-kesif.md) ve [aşama günlüğü](docs/preprocessing-progress.md) yayımlandı.
-Model geliştirme ve ekip entegrasyonu ayrı çalışmalardır.
+
+Üye 2 için [saatlik elektrik tahmini notebook'u](02_regresyon.ipynb) çalıştırılmış tablolar ve grafikler içerir.
+[Regresyon rehberi](docs/regression.md) kurulum, deney kapsamı ve yeniden çalıştırma adımlarını açıklar.

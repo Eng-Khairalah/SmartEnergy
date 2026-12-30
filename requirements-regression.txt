@@ -1,0 +1,5 @@
+-r requirements-preprocessing.txt
+statsmodels==0.15.0
+ipykernel==7.4.0
+jupyterlab==4.7.0
+nbconvert==7.18.0
