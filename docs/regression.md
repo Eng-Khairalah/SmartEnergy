@@ -1,28 +1,8 @@
 # Bir saat ileri elektrik tahmini
 
-[02_regresyon.ipynb](../02_regresyon.ipynb) sunum için çalıştırılmıştır. Kaydedilmiş grafikleri ve tabloları görmek için GitHub veya VS Code üzerinden açabilirsiniz. Yeniden eğitim için aşağıdaki adımları uygulayın.
+[SmartEnergy.ipynb](../SmartEnergy.ipynb) sunum için çalıştırılmıştır. Kaydedilmiş grafikleri ve tabloları görmek için GitHub veya VS Code üzerinden açabilirsiniz. Yeniden eğitim için aşağıdaki adımları uygulayın.
 
-## Windows üzerinde çalıştırma
-
-Python 3.13 ile proje kökünde PowerShell açın. Mevcut bir `.venv` kullanıyorsanız ilk komutu atlayın.
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-regression.txt
-.\.venv\Scripts\python.exe -m ipykernel install --sys-prefix --name python3 --display-name "Python 3 (SmartEnergy)"
-```
-
-`data/processed/forecast.parquet` hazırsa doğrudan JupyterLab'i açın. Dosya yoksa [ön işleme rehberindeki](preprocessing.md) dört CSV'yi `data/raw/` altına koyup aşağıdaki komutu çalıştırın. CSV ve Parquet dosyaları yerelde kalır.
-
-```powershell
-.\.venv\Scripts\python.exe -m src.preprocessing
-```
-
-JupyterLab'i başlatın. Notebook içinde proje ortamını seçip **Kernel → Restart Kernel and Run All Cells** komutuyla tüm hücreleri sırayla çalıştırın.
-
-```powershell
-.\.venv\Scripts\python.exe -m jupyterlab 02_regresyon.ipynb
-```
+[Ortak kurulum ve çalıştırma rehberi](../README.md) tüm bölümlerin bağımlılıklarını ve ham veri hazırlığını kapsar. Regresyon deneyleri 2–10. bölümlerdedir.
 
 ## Deney kapsamı
 
@@ -37,13 +17,3 @@ JupyterLab'i başlatın. Notebook içinde proje ortamını seçip **Kernel → R
 2. Çoklu lineer modelin katsayılarını ve polinom modelin sıcaklık eğrisini karşılaştırın. Polinom modelde 11 girdi 77 terime dönüşüyor.
 3. Modelleri doğrulama hatasına göre sıralayın. Test sonuçlarında MAE ve RMSE'nin neden ayrı sıralamalar verebildiğini tartışın.
 4. Haftalık grafikte ani düşüşü ve bina bazında kazançları gösterin. Fox'taki sonucu tüm bölgelere genellemenin sınırlarını açıklayın.
-
-## Tekrar doğrulama
-
-Proje kökünden şu komutlarla ön işleme testlerini ve notebook'un gerçek verili çalıştırmasını ayrı ayrı kontrol edebilirsiniz. İkinci komut geçici bir çıktı üretir.
-
-```powershell
-.\.venv\Scripts\python.exe -m pytest -q
-New-Item -ItemType Directory -Force tmp | Out-Null
-.\.venv\Scripts\python.exe -m nbconvert --to notebook --execute 02_regresyon.ipynb --output-dir tmp --ExecutePreprocessor.timeout=240
-```

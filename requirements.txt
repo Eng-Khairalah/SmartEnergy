@@ -1,8 +1,4 @@
-numpy
-pandas
-matplotlib
-seaborn
-scikit-learn
-pytest
-pyarrow
-tzdata
+-r requirements-regression.txt
+streamlit==1.69.0
+plotly==7.3.0
+xgboost==3.5.0

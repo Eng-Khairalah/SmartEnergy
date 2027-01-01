@@ -1,40 +1,71 @@
 # SmartEnergy
 
-AI-Based Energy Consumption Forecasting and Analysis System
+[SmartEnergy.ipynb](SmartEnergy.ipynb) tek dosyada veri hazırlama, saatlik elektrik tahmini, sınıflandırma ve kümeleme adımlarını içerir. Kaydedilen çıktılar, veriyi indirmeden de okunabilir. [Proje raporu ve sunum akışı](docs/sonuclar.md) sonuçları ve sınırlamaları özetler.
 
-## Proje amacı
-Enerji tüketimi verilerini analiz etmek, tüketimi tahmin etmek ve tüketim örüntülerini makine öğrenmesi yöntemleriyle incelemek.
-
-## Görev dağılımı
-| Üye | Sorumluluk |
+| Bölüm | Çalışma |
 |---|---|
-| 1 | Veri analizi, temizleme, ön işleme ve görselleştirme |
-| 2 | Lineer ve non-lineer regresyon |
-| 3 | Sınıflandırma ve kümeleme |
+| 1 | Dört CSV, kalite kontrolü, temizlik, görselleştirme ve Parquet üretimi |
+| 2–10 | Fox'ta 12 konaklama binasının bir saat ileri tüketimi ve tüm bölgelerde ayrı bir lineer model |
+| 11 | Aynı 12 bina için beş sınıflandırıcı, karışıklık matrisleri ve sınıf değişimi analizi |
+| 12 | 1.543 eğitim profili, K-Means, dirsek, silüet ve PCA |
+| 13 | Seçilen modellerin ve test sonuçlarının Streamlit için kaydedilmesi |
 
-Ayrıntılı görevler ekip tarafından paylaşılan çalışma planına göre yürütülür.
+Sunumda [çevrimdışı HTML dosyasını](docs/SmartEnergy.html) indirip tarayıcıda açın. Üst menüden bölümlere geçebilir ve kod hücrelerini gizleyebilirsiniz.
 
-## Kurulum
-```bash
-git clone https://github.com/Eng-Khairalah/SmartEnergy.git
-cd SmartEnergy
+## Windows üzerinde kurulum
+
+Python 3.13 ve PowerShell ile proje kökünde başlayın. Mevcut bir sanal ortam varsa ilk satırı atlayın.
+
+```powershell
 python -m venv .venv
-python -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m ipykernel install --sys-prefix --name python3 --display-name "Python 3 (SmartEnergy)"
 ```
-Bağımlılıkları kurmadan önce sanal ortamı etkinleştirin (Windows: `.venv\Scripts\activate`, Linux/macOS: `source .venv/bin/activate`).
 
-## Ekip çalışması
-Her üye kendi branch'ini oluşturur. Bireysel testler, kod incelemesi ve entegrasyon testleri tamamlandıktan sonra Pull Request üzerinden main ile birleştirme yapılır. [Katkı rehberi](CONTRIBUTING.md).
+[Building Data Genome Project 2](https://github.com/buds-lab/building-data-genome-project-2) kaynaklı dört dosyayı açıp aşağıdaki adlarla yerleştirin. [Girdi şeması ve dosya boyutları](docs/preprocessing.md) kullanılan sürümü tanımlar.
 
-## Dizinler
-- `data/`: veri kaynakları
-- `src/`: kaynak kod
-- `tests/`: testler
-- `docs/`: proje belgeleri
+```text
+data/raw/
+    electricity.csv
+    electricity_cleaned.csv
+    metadata.csv
+    weather.csv
+```
 
-## Durum
-Üye 1 veri hazırlama modülü için [kurulum, çalıştırma ve veri sözleşmesi](docs/preprocessing.md),
-[keşif raporu](reports/preprocessing/05-kesif.md) ve [aşama günlüğü](docs/preprocessing-progress.md) yayımlandı.
+## Notebook ve uygulama
 
-Üye 2 için [saatlik elektrik tahmini notebook'u](02_regresyon.ipynb) çalıştırılmış tablolar ve grafikler içerir.
-[Regresyon rehberi](docs/regression.md) kurulum, deney kapsamı ve yeniden çalıştırma adımlarını açıklar.
+```powershell
+.\.venv\Scripts\python.exe -m jupyterlab SmartEnergy.ipynb
+```
+
+**Python 3 (SmartEnergy)** çekirdeğini seçin. **Kernel → Restart Kernel and Run All Cells** ile çalıştırın. İlk çalıştırmada eksik olan Parquet tabloları üretilir. Tablolar hazırsa bu adım atlanır. Ön işleme kodunu veya veriyi değiştirdikten sonra tam yenileme için önce `python -m src.preprocessing` çalıştırın.
+
+Arayüzü kullanmadan çalıştırmak için alternatif komut aşağıdadır. Çıktılar notebook'a kaydedilir.
+
+```powershell
+.\.venv\Scripts\python.exe -m nbconvert --execute --to notebook --inplace SmartEnergy.ipynb --ExecutePreprocessor.timeout=1200
+```
+
+Son hücreler tamamlandıktan sonra ikinci bir PowerShell penceresinde uygulamayı başlatın.
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+[Yerel uygulamayı açın](http://127.0.0.1:8501). Durdurmak için sunucunun terminalinde Ctrl+C kullanın. Linux ve macOS üzerinde Python yolu `.venv/bin/python`.
+
+- **Saatlik tahmin** ekranında Fox için bina, tarih ve hedef saati seçin. Son tüketim ve sıcaklık değiştirildiğinde seçilen saatin tahmini yeniden hesaplanır. CSV indirmesi gözlenen test gününü içerir.
+- **Model sonuçları** ekranında doğrulama ve test ölçütleri ile seçilen sınıflandırıcının karışıklık matrisini inceleyin.
+- **Bina kümeleri** ekranında bölgeye göre filtreleyin ve bir binanın ortalamasını küme medyanıyla karşılaştırın.
+
+## Doğrulama ve çıktı dosyaları
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+Entegrasyon testleri yerel uygulama çıktıları varsa 53.014 saatin tahminlerini yeniden hesaplar ve 1.543 profili kontrol eder. Çıktılar yoksa bu iki test atlanır. Model dosyasını yalnızca kendi çalıştırdığınız notebook'tan üretin. CSV, Parquet ve `data/processed/app/models.joblib` Git'e eklenmez.
+
+[Ön işleme](docs/preprocessing.md) · [Regresyon](docs/regression.md) · [Veri envanteri](reports/preprocessing/01-envanter.md) · [Katkı rehberi](CONTRIBUTING.md)
+
+Veri kaynağı [Miller ve arkadaşları (2020)](https://doi.org/10.1038/s41597-020-00712-x). Veriden türetilen şekiller ve özetler [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) kapsamında paylaşılır.
